@@ -6,24 +6,132 @@
 <meta name="theme-color" content="#101827">
 <title>English Test | منصة الاختبارات</title>
 <style>
-:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263750;--text:#eef4ff;--muted:#a9b8ce;--accent:#65d6c3;--accent2:#8da8ff;--good:#55d69e;--bad:#ff7e89;--radius:20px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1b3150 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700;transition:.2s}button:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.primary{background:var(--accent);color:#08211e}.secondary{background:#263a58;color:var(--text)}.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.danger{background:#542b3b;color:#ffdce1}.small{padding:7px 10px;font-size:13px}
-header{max-width:1180px;margin:auto;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#071827;font-size:22px;font-weight:900}.brand h1{font-size:20px;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
-main{max-width:1180px;margin:10px auto 50px;padding:0 20px}.hero{padding:30px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(120deg,rgba(101,214,195,.12),rgba(141,168,255,.08)),var(--panel);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.hero h2{font-size:clamp(24px,4vw,36px);margin:0 0 10px}.hero p{color:var(--muted);margin:0;line-height:1.8}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.section-head h3{margin:0;font-size:19px}.muted{color:var(--muted)}.hidden{display:none!important}
-.progress{height:8px;background:#24344c;border-radius:20px;overflow:hidden;margin:16px 0}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
-.question-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px}.question{font-size:clamp(19px,3vw,25px);line-height:1.65;margin:20px 0;direction:ltr;text-align:left}.question-media{max-width:100%;max-height:260px;border-radius:14px;display:block;margin:12px auto}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;direction:ltr}.option{background:var(--panel2);border:1px solid var(--line);color:var(--text);text-align:left;min-height:58px;display:flex;align-items:center;gap:12px}.option .letter{width:30px;height:30px;border-radius:9px;background:#263b59;display:grid;place-items:center;flex:none}.option.selected{border-color:var(--accent);background:#173b3b}.option.correct{border-color:var(--good);background:#173b32}.option.wrong{border-color:var(--bad);background:#402632}.option:disabled{cursor:default;opacity:.95}
-.quiz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}.feedback{margin-top:14px;padding:12px;border-radius:12px;background:#1a2a40;line-height:1.7}.feedback.good{color:var(--good)}.feedback.bad{color:#ffb0b7}
-.result{text-align:center;padding:25px}.score{font-size:54px;font-weight:900;color:var(--accent);margin:10px}
-.review-list{text-align:right;margin-top:22px;max-height:420px;overflow:auto}.review-item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;direction:ltr;text-align:left}.review-item.correct{border-color:rgba(85,214,158,.45)}.review-item.wrong{border-color:rgba(255,126,137,.45)}.review-item .q{font-weight:700;margin-bottom:8px}.review-item .ans{font-size:14px;color:var(--muted);line-height:1.6}.review-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
-footer{max-width:1180px;margin:0 auto;padding:0 20px 35px;color:var(--muted);font-size:13px;line-height:1.9}.credits{background:#101b2c;border:1px solid var(--line);padding:18px;border-radius:18px}.credits strong{color:var(--text)}.names{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.name{background:#1c2c43;padding:7px 10px;border-radius:9px}
-.modal-back{position:fixed;inset:0;background:#020711c9;display:grid;place-items:center;padding:10px;z-index:5}.modal{width:min(1140px,98vw);max-height:96vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}.modal.narrow{width:min(420px,100%)}.field{display:flex;flex-direction:column;gap:7px;margin:10px 0}.field label{color:var(--muted);font-size:13px}.field input,.field textarea,.field select{width:100%;background:#0c1728;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;outline:none}.field textarea{min-height:90px;resize:vertical;direction:ltr;text-align:left}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
-.admin-grid{display:grid;grid-template-columns:300px 1fr;gap:22px}.question-list{max-height:68vh;overflow:auto}.q-item{padding:12px;border:1px solid var(--line);border-radius:12px;margin:7px 0;cursor:pointer;color:var(--muted);font-size:13px}.q-item.active{border-color:var(--accent);color:var(--text);background:#18343a}.editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{font-size:12px;color:var(--muted)}.ltr{direction:ltr;text-align:left}
-.choice-row{display:flex;gap:8px;align-items:flex-end}.choice-row .field{flex:1;margin:0}.choice-row .del-choice{flex:none;margin-bottom:2px}
+:root{
+  --bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263750;--text:#eef4ff;--muted:#a9b8ce;
+  --accent:#65d6c3;--accent2:#8da8ff;--good:#55d69e;--bad:#ff7e89;--radius:20px;
+  --font-scale:1;
+}
+body.light{
+  --bg:#f4f7fc;--panel:#ffffff;--panel2:#eef3fb;--line:#d5e0f0;--text:#152238;--muted:#5a6d86;
+  --accent:#1aa88e;--accent2:#4a6fd6;--good:#1a9f6a;--bad:#d64555;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(circle at 15% 0%,#1b3150 0,transparent 35%),var(--bg);
+  color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh;
+  font-size:calc(16px * var(--font-scale));transition:background .25s,color .25s;
+}
+body.light{background:radial-gradient(circle at 15% 0%,#dbe7ff 0,transparent 40%),var(--bg)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700;transition:.2s}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.primary{background:var(--accent);color:#08211e}
+.secondary{background:#263a58;color:var(--text)}
+body.light .secondary{background:#d8e3f5;color:var(--text)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.danger{background:#542b3b;color:#ffdce1}
+.small{padding:7px 10px;font-size:13px}
+.flagged{background:#4a3a1a;color:#ffd78a;border:1px solid #7a6230}
+body.light .flagged{background:#fff3d6;color:#8a5a00;border-color:#e0c070}
+
+header{max-width:1180px;margin:auto;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#071827;font-size:22px;font-weight:900}
+.brand h1{font-size:20px;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+main{max-width:1180px;margin:10px auto 50px;padding:0 20px}
+.hero{padding:30px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(120deg,rgba(101,214,195,.12),rgba(141,168,255,.08)),var(--panel);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero h2{font-size:clamp(24px,4vw,36px);margin:0 0 10px}
+.hero p{color:var(--muted);margin:0;line-height:1.8}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.section-head h3{margin:0;font-size:19px}
+.muted{color:var(--muted)}.hidden{display:none!important}
+
+.progress{height:8px;background:#24344c;border-radius:20px;overflow:hidden;margin:16px 0}
+body.light .progress{background:#d0dbeb}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+
+.question-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.question{font-size:clamp(19px,3vw,25px);line-height:1.65;margin:20px 0;direction:ltr;text-align:left}
+.question-media{max-width:100%;max-height:260px;border-radius:14px;display:block;margin:12px auto}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;direction:ltr}
+.option{background:var(--panel2);border:1px solid var(--line);color:var(--text);text-align:left;min-height:58px;display:flex;align-items:center;gap:12px}
+.option .letter{width:30px;height:30px;border-radius:9px;background:#263b59;display:grid;place-items:center;flex:none}
+body.light .option .letter{background:#c9d7ef}
+.option.selected{border-color:var(--accent);background:#173b3b}
+body.light .option.selected{background:#d4f5ef}
+.option.correct{border-color:var(--good);background:#173b32}
+body.light .option.correct{background:#d4f5e8}
+.option.wrong{border-color:var(--bad);background:#402632}
+body.light .option.wrong{background:#fde8ea}
+.option:disabled{cursor:default;opacity:.95}
+
+.quiz-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:center}
+.quiz-tools select,.quiz-tools input[type="number"]{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:90px}
+.quiz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.feedback{margin-top:14px;padding:14px 16px;border-radius:14px;background:#1a2a40;line-height:1.7;font-size:1.05em}
+body.light .feedback{background:#e8f0fc}
+.feedback.good{color:var(--good)}.feedback.bad{color:#ffb0b7}
+body.light .feedback.bad{color:#c0394a}
+.clap{font-size:1.6em;animation:clap 0.6s ease 3}
+@keyframes clap{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+
+.result{text-align:center;padding:25px}
+.score{font-size:54px;font-weight:900;color:var(--accent);margin:10px}
+.review-list{text-align:right;margin-top:22px;max-height:420px;overflow:auto}
+.review-item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;direction:ltr;text-align:left}
+.review-item.correct{border-color:rgba(85,214,158,.45)}
+.review-item.wrong{border-color:rgba(255,126,137,.45)}
+.review-item.flagged{border-color:rgba(255,200,80,.55)}
+.review-item .q{font-weight:700;margin-bottom:8px}
+.review-item .ans{font-size:14px;color:var(--muted);line-height:1.6}
+.review-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+
+footer{max-width:1180px;margin:0 auto;padding:0 20px 35px;color:var(--muted);font-size:13px;line-height:1.9}
+.credits{background:#101b2c;border:1px solid var(--line);padding:18px;border-radius:18px}
+body.light .credits{background:#e8eef8}
+.credits strong{color:var(--text)}
+.names{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.name{background:#1c2c43;padding:7px 10px;border-radius:9px}
+body.light .name{background:#d5e0f0}
+
+.modal-back{position:fixed;inset:0;background:#020711c9;display:grid;place-items:center;padding:10px;z-index:5}
+.modal{width:min(1140px,98vw);max-height:96vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}
+.modal.narrow{width:min(420px,100%)}
+.field{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.field label{color:var(--muted);font-size:13px}
+.field input,.field textarea,.field select{width:100%;background:#0c1728;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;outline:none}
+body.light .field input,body.light .field textarea,body.light .field select{background:#f0f5fc}
+.field textarea{min-height:90px;resize:vertical;direction:ltr;text-align:left}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
+
+.admin-grid{display:grid;grid-template-columns:300px 1fr;gap:22px}
+.question-list{max-height:68vh;overflow:auto}
+.q-item{padding:12px;border:1px solid var(--line);border-radius:12px;margin:7px 0;cursor:pointer;color:var(--muted);font-size:13px}
+.q-item.active{border-color:var(--accent);color:var(--text);background:#18343a}
+body.light .q-item.active{background:#d4f0ea}
+.editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.status{font-size:12px;color:var(--muted)}
+.ltr{direction:ltr;text-align:left}
+.choice-row{display:flex;gap:8px;align-items:flex-end}
+.choice-row .field{flex:1;margin:0}
+.choice-row .del-choice{flex:none;margin-bottom:2px}
 .media-preview{margin-top:8px;max-width:220px;border-radius:10px;border:1px solid var(--line)}
+
+.q-nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:12px;max-height:180px;overflow:auto}
+.q-nav-btn{padding:8px 4px;font-size:13px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.q-nav-btn.current{border-color:var(--accent);background:#1a3a3a;color:var(--accent)}
+body.light .q-nav-btn.current{background:#c8efe6}
+.q-nav-btn.answered{opacity:.85}
+.q-nav-btn.flagged{border-color:#e0b040;color:#e0b040}
+.q-nav-btn.wrong{border-color:var(--bad)}
+.q-nav-btn.correct{border-color:var(--good)}
+
 @media(max-width:900px){.admin-grid{grid-template-columns:1fr}.question-list{max-height:200px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.q-item{margin:0}}
 @media(max-width:720px){header{padding:15px}.brand h1{font-size:16px}main{padding:0 12px}.hero{padding:22px}.panel{padding:16px}.options{grid-template-columns:1fr}.two{grid-template-columns:1fr}.hero-actions{width:100%}.hero-actions button{flex:1}.modal{padding:16px}}
 </style>
@@ -31,7 +139,12 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 35px;color:var(--muted);fon
 <body>
 <header>
  <div class="brand"><div class="logo">E</div><div><h1>English Test</h1><p>منصة الاختبارات التفاعلية</p></div></div>
- <button class="ghost" id="teacherOpen">⚙ واجهة المعلم</button>
+ <div class="header-actions">
+  <button class="ghost small" id="themeBtn" title="تبديل الوضع">🌙 / ☀️</button>
+  <button class="ghost small" id="fontDown" title="تصغير الخط">A−</button>
+  <button class="ghost small" id="fontUp" title="تكبير الخط">A+</button>
+  <button class="ghost" id="teacherOpen">⚙ واجهة المعلم</button>
+ </div>
 </header>
 <main>
  <section class="hero">
@@ -46,13 +159,33 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 35px;color:var(--muted);fon
  </section>
 
  <section class="panel hidden" id="quizPanel">
-  <div class="section-head"><h3>الاختبار</h3><span class="muted" id="progressText"></span></div>
+  <div class="section-head">
+   <h3>الاختبار</h3>
+   <span class="muted" id="progressText"></span>
+  </div>
   <div class="progress"><div id="progressBar"></div></div>
-  <div class="question-top"><span id="qNumber"></span><button class="ghost small" id="speakBtn">🔊 استمع للسؤال</button></div>
+
+  <div class="question-top">
+   <span id="qNumber"></span>
+   <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button class="ghost small" id="speakBtn">🔊 استمع للسؤال</button>
+    <button class="ghost small" id="flagBtn">⚑ شاك فيها</button>
+   </div>
+  </div>
+
   <div class="question" id="questionText"></div>
   <div id="mediaBox"></div>
   <div class="options" id="options"></div>
   <div id="feedback" class="hidden feedback"></div>
+
+  <div class="quiz-tools">
+   <label class="muted" style="font-size:13px">اذهب إلى سؤال:</label>
+   <select id="jumpSelect"></select>
+   <button class="secondary small" id="jumpBtn">انتقل</button>
+  </div>
+
+  <div class="q-nav-grid" id="qNavGrid"></div>
+
   <div class="quiz-nav">
    <button class="secondary" id="prevBtn">السابق</button>
    <button class="primary" id="nextBtn">التالي</button>
@@ -66,13 +199,14 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 35px;color:var(--muted);fon
   <div class="review-actions">
    <button class="primary" id="againBtn">إعادة الاختبار كاملاً</button>
    <button class="secondary" id="retryWrongBtn">إعادة الأسئلة الخاطئة فقط</button>
+   <button class="flagged" id="retryFlaggedBtn">إعادة الأسئلة المعلّمة فقط</button>
   </div>
   <div class="review-list" id="reviewList"></div>
  </section>
 
  <section class="panel">
   <div class="section-head"><h3>عن المشروع</h3><span class="status" id="syncStatus">وضع التخزين المحلي</span></div>
-  <p class="muted" style="line-height:1.9;margin:0">منصة تعليمية تفاعلية لمراجعة اللغة الإنجليزية. تم ترتيب الأسئلة في اختبار واحد، مع إمكانية إدارة المحتوى من واجهة المعلم.</p>
+  <p class="muted" style="line-height:1.9;margin:0">منصة تعليمية تفاعلية لمراجعة اللغة الإنجليزية. تم ترتيب الأسئلة في اختبار واحد، مع إمكانية إدارة المحتوى من واجهة المعلم. التعديلات تظهر للطالب فوراً.</p>
  </section>
 </main>
 
@@ -247,9 +381,12 @@ const DEFAULT_QUESTIONS = [
 ];
 
 const STORAGE_KEY = 'english_test_questions_v1';
+const THEME_KEY = 'english_test_theme';
+const FONT_KEY = 'english_test_font';
 let questions = loadQuestions();
 let current = 0;
 let answers = {};
+let flags = {};          // سؤال معلّم للمراجعة
 let selectedIndex = 0;
 let activeQuestions = null;
 let firebaseApp = null, db = null, unsubscribe = null;
@@ -265,7 +402,6 @@ function loadQuestions(){
 
 function saveLocal(){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
-  // notify other tabs / student view on same device
   window.dispatchEvent(new Event('questions-updated'));
 }
 
@@ -281,6 +417,48 @@ function getActiveList(){
   return activeQuestions || questions;
 }
 
+/* ===== Theme & Font ===== */
+function applyTheme(theme){
+  document.body.classList.toggle('light', theme === 'light');
+  localStorage.setItem(THEME_KEY, theme);
+}
+function applyFont(scale){
+  scale = Math.max(0.8, Math.min(1.45, scale));
+  document.documentElement.style.setProperty('--font-scale', scale);
+  localStorage.setItem(FONT_KEY, scale);
+}
+applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+applyFont(parseFloat(localStorage.getItem(FONT_KEY)) || 1);
+
+$('themeBtn').onclick = () => {
+  const next = document.body.classList.contains('light') ? 'dark' : 'light';
+  applyTheme(next);
+};
+$('fontUp').onclick = () => applyFont((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-scale')) || 1) + 0.08);
+$('fontDown').onclick = () => applyFont((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--font-scale')) || 1) - 0.08);
+
+/* ===== Clap sound (simple synthesized) ===== */
+function playClap(){
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime;
+    // two short noise bursts for clap feel
+    for(let i=0;i<2;i++){
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 0.08, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for(let j=0;j<data.length;j++) data[j] = (Math.random()*2-1) * Math.pow(1 - j/data.length, 2.2);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.55, now + i*0.09);
+      g.gain.exponentialRampToValueAtTime(0.01, now + i*0.09 + 0.08);
+      src.connect(g); g.connect(ctx.destination);
+      src.start(now + i*0.09);
+    }
+  }catch(e){}
+}
+
+/* ===== Render Question ===== */
 function renderQuestion(){
   const list = getActiveList();
   if(!list.length) return;
@@ -295,6 +473,11 @@ function renderQuestion(){
   $('progressText').textContent = `${Math.round((current + 1) / list.length * 100)}%`;
   $('progressBar').style.width = ((current + 1) / list.length * 100) + '%';
   $('questionText').textContent = q.q;
+
+  // Flag button state
+  const isFlagged = !!flags[current];
+  $('flagBtn').textContent = isFlagged ? '⚑ معلّم للمراجعة' : '⚑ شاك فيها';
+  $('flagBtn').classList.toggle('flagged', isFlagged);
 
   let media = '';
   if(q.passage){
@@ -339,9 +522,12 @@ function renderQuestion(){
     const isCorrect = selected === q.a;
     fb.classList.remove('hidden', 'good', 'bad');
     fb.classList.add(isCorrect ? 'good' : 'bad');
-    fb.innerHTML = isCorrect
-      ? '✅ إجابة صحيحة!'
-      : `❌ إجابة خاطئة. الإجابة الصحيحة هي: <strong>${esc(q.o[q.a])}</strong>`;
+    if(isCorrect){
+      fb.innerHTML = `✅ الإجابة صحيحة! <span class="clap">👏👏</span>`;
+      playClap();
+    } else {
+      fb.innerHTML = `❌ الإجابة خاطئة. الإجابة الصحيحة هي: <strong>${esc(q.o[q.a])}</strong>`;
+    }
   } else {
     fb.classList.add('hidden');
     fb.textContent = '';
@@ -350,7 +536,53 @@ function renderQuestion(){
   $('prevBtn').disabled = current === 0;
   $('prevBtn').style.opacity = current === 0 ? '.45' : '1';
   $('nextBtn').textContent = current === list.length - 1 ? 'إنهاء الاختبار' : 'التالي';
+
+  // Jump select + nav grid
+  buildJumpControls(list);
 }
+
+function buildJumpControls(list){
+  const sel = $('jumpSelect');
+  sel.innerHTML = list.map((_, i) => {
+    const mark = flags[i] ? ' ⚑' : '';
+    const ans = answers[i] !== undefined ? ' ✓' : '';
+    return `<option value="${i}" ${i===current?'selected':''}>${i+1}${mark}${ans}</option>`;
+  }).join('');
+
+  const grid = $('qNavGrid');
+  grid.innerHTML = list.map((_, i) => {
+    let cls = 'q-nav-btn';
+    if(i === current) cls += ' current';
+    if(flags[i]) cls += ' flagged';
+    if(answers[i] !== undefined){
+      cls += ' answered';
+      if(answers[i] === list[i].a) cls += ' correct';
+      else cls += ' wrong';
+    }
+    return `<button class="${cls}" data-goto="${i}">${i+1}</button>`;
+  }).join('');
+
+  grid.querySelectorAll('[data-goto]').forEach(b => {
+    b.onclick = () => {
+      current = Number(b.dataset.goto);
+      renderQuestion();
+    };
+  });
+}
+
+$('jumpBtn').onclick = () => {
+  const v = Number($('jumpSelect').value);
+  if(!isNaN(v)){
+    current = v;
+    renderQuestion();
+  }
+};
+
+$('flagBtn').onclick = () => {
+  flags[current] = !flags[current];
+  if(!flags[current]) delete flags[current];
+  renderQuestion();
+};
 
 function finish(){
   const list = getActiveList();
@@ -369,8 +601,9 @@ function finish(){
     const userAns = answers[i];
     const isCorrect = userAns === q.a;
     const userText = userAns !== undefined ? q.o[userAns] : '— لم تجب —';
-    return `<div class="review-item ${isCorrect ? 'correct' : 'wrong'}">
-      <div class="q">${i + 1}. ${esc(q.q)}</div>
+    const flagMark = flags[i] ? ' ⚑' : '';
+    return `<div class="review-item ${isCorrect ? 'correct' : 'wrong'} ${flags[i]?'flagged':''}">
+      <div class="q">${i + 1}. ${esc(q.q)}${flagMark}</div>
       <div class="ans">
         إجابتك: <strong>${esc(userText)}</strong><br>
         الإجابة الصحيحة: <strong>${esc(q.o[q.a])}</strong>
@@ -384,6 +617,7 @@ function startQuiz(list = null){
   activeQuestions = list;
   current = 0;
   answers = {};
+  flags = {};
   renderQuestion();
   $('quizPanel').scrollIntoView({ behavior: 'smooth' });
 }
@@ -391,6 +625,7 @@ function startQuiz(list = null){
 $('startBtn').onclick = () => startQuiz(null);
 $('restartBtn').onclick = () => {
   answers = {};
+  flags = {};
   current = 0;
   activeQuestions = null;
   $('quizPanel').classList.add('hidden');
@@ -408,6 +643,21 @@ $('retryWrongBtn').onclick = () => {
   startQuiz(wrong);
 };
 
+$('retryFlaggedBtn').onclick = () => {
+  const list = getActiveList();
+  const flagged = list.filter((_, i) => flags[i]);
+  if(!flagged.length){
+    alert('ما في أسئلة معلّمة.');
+    return;
+  }
+  // keep the flags relative to new list
+  const newFlags = {};
+  flagged.forEach((_, idx) => { newFlags[idx] = true; });
+  startQuiz(flagged);
+  flags = newFlags;
+  renderQuestion();
+};
+
 $('prevBtn').onclick = () => {
   if(current > 0){ current--; renderQuestion(); }
 };
@@ -417,12 +667,12 @@ $('nextBtn').onclick = () => {
   else finish();
 };
 
-// Slow clear speech
+/* ===== Speech (أوضح) ===== */
 let preferredVoice = null;
 function loadVoices(){
   const voices = speechSynthesis.getVoices();
   preferredVoice =
-    voices.find(v => v.lang === 'en-US' && /Google|Microsoft|Natural|Neural|Samantha|Alex|Zira|Guy/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US' && /Google|Microsoft|Natural|Neural|Samantha|Alex|Zira|Guy|Aria|Jenny/i.test(v.name)) ||
     voices.find(v => v.lang.startsWith('en-US')) ||
     voices.find(v => v.lang.startsWith('en')) ||
     null;
@@ -444,14 +694,14 @@ $('speakBtn').onclick = () => {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'en-US';
-  u.rate = 0.62;   // أبطأ وأوضح
-  u.pitch = 1.0;
+  u.rate = 0.55;   // أبطأ وأوضح
+  u.pitch = 0.95;
   u.volume = 1;
   if(preferredVoice) u.voice = preferredVoice;
   speechSynthesis.speak(u);
 };
 
-// Teacher login
+/* ===== Teacher login ===== */
 $('teacherOpen').onclick = () => {
   $('loginModal').classList.remove('hidden');
   $('password').value = '';
@@ -473,7 +723,7 @@ $('password').addEventListener('keydown', e => {
   if(e.key === 'Enter') $('loginBtn').click();
 });
 
-// ===== Admin =====
+/* ===== Admin ===== */
 function renderAdmin(){
   renderList();
   if(!questions.length){
@@ -592,7 +842,6 @@ function bindChoiceEvents(){
   });
 }
 
-// live preview for image/audio url
 $('imageUrl').oninput = () => {
   const v = $('imageUrl').value.trim();
   if(v){ $('imagePreview').src = v; $('imagePreview').classList.remove('hidden'); }
@@ -671,7 +920,6 @@ $('saveQuestion').onclick = async () => {
     if(imgData) image = imgData;
     if(audData) audio = audData;
 
-    // keep existing data urls if no new url/file
     const old = questions[selectedIndex] || {};
     if(!image && old.image && old.image.startsWith('data:')) image = old.image;
     if(!audio && old.audio && old.audio.startsWith('data:')) audio = old.audio;
@@ -705,18 +953,14 @@ $('saveAll').onclick = async () => {
   alert(db ? 'تم حفظ الأسئلة ومزامنتها مع الطلاب.' : 'تم الحفظ. التعديلات تظهر للطالب على هذا الجهاز فوراً.');
 };
 
-// تحديث واجهة الطالب فوراً بعد أي تعديل
 function refreshStudentView(){
-  // if student is currently taking the quiz, re-render with latest questions
   if(!$('quizPanel').classList.contains('hidden')){
-    // keep current index if possible
     const list = getActiveList();
     if(current >= list.length) current = Math.max(0, list.length - 1);
     renderQuestion();
   }
 }
 
-// same browser / multi-tab
 window.addEventListener('storage', e => {
   if(e.key === STORAGE_KEY && e.newValue){
     try{
@@ -730,7 +974,7 @@ window.addEventListener('questions-updated', () => {
   refreshStudentView();
 });
 
-// ===== Firebase (optional live sync) =====
+/* ===== Firebase ===== */
 $('connectFirebase').onclick = async () => {
   const apiKey = $('fbKey').value.trim();
   const databaseURL = $('fbUrl').value.trim();
